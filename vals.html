@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Be My Valentine ❤️</title>
+    <style>
+        body {
+            background: #fff0f5;
+            font-family: "Georgia", serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            width: 320px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        h1 { color: #c2185b; }
+
+        p {
+            font-size: 16px;
+            color: #444;
+        }
+
+        .buttons {
+            margin-top: 25px;
+            position: relative;
+            height: 80px;
+        }
+
+        button {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            position: absolute;
+        }
+
+        #yesBtn {
+            background: #c2185b;
+            color: white;
+            left: 30px;
+        }
+
+        #noBtn {
+            background: #777;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>My Love ❤️</h1>
+    <p>
+         From the moment you came into my life,  
+            you made everything warmer and brighter.  
+            I cherish you more than words can say.
+            You make my days better just by being in them.
+        
+    </p>
+    <p><strong>Will you be my Valentine? 🌹</strong></p>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="sayYes()">Yes 💕</button>
+        <button id="noBtn">No 🙃</button>
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const container = document.querySelector(".buttons");
+
+    function escape() {
+        const maxX = container.clientWidth - noBtn.offsetWidth;
+        const maxY = container.clientHeight - noBtn.offsetHeight;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    // Run away on hover AND on click
+    noBtn.addEventListener("mouseover", escape);
+    noBtn.addEventListener("mousedown", escape);
+    noBtn.addEventListener("touchstart", escape);
+    
+    function sayYes() {
+        alert("❤️ Best decision ever. Happy Valentine’s Day 😘");
+    }
+</script>
+
+</body>
+</html>
